@@ -1,0 +1,19 @@
+<div>
+  <h1 class="font-black text-4xl mb-4">Spectral Centroid of <%= @title %></h1>
+
+  <p class="mb-3">Audio files present under <code>app/assets/</code></p>
+
+  <%= render "shared/analysis_links", title: "Spectral Centroid", root_link: :spectral_centroid %>
+
+  <%=
+    render "shared/scatter_plot",
+      x: @timeframe,
+      y: @spectral_centroids[0, true],
+      name: "Spectral Centroid (Hz)",
+      x_axis: "Time (seconds)",
+      y_axis: "Spectral Centroid (Hz)",
+      title: "Spectral Centroid over time"
+  %>
+</div>
+
+

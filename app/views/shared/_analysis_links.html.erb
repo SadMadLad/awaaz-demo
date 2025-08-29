@@ -1,0 +1,8 @@
+<ul class="flex flex-row items-start gap-2.5 mb-8">
+  <% AwaazController::AUDIO_FILES.keys.each do |audio| %>
+    <li>
+      <%= link_to "#{title} for #{audio.to_s.titleize}", [root_link, { audio: }], class: "#{@key.to_s == audio.to_s ? "bg-orange-500" : "bg-purple-500 hover:bg-purple-700" } font-white px-4 py-2.5 font-bold text-white rounded-lg" %>
+    </li>
+  <% end %>
+</ul>
+

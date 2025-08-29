@@ -1,0 +1,18 @@
+<div>
+  <h1 class="font-black text-4xl mb-4">Spectral Flatness of <%= @title %></h1>
+
+  <p class="mb-3">Audio files present under <code>app/assets/</code></p>
+
+  <%= render "shared/analysis_links", title: "Spectral Flatness", root_link: :spectral_flatness %>
+
+  <%=
+    render "shared/scatter_plot",
+      x: @timeframe,
+      y: @spectral_flatness[0, true],
+      name: "Spectral Flatness",
+      x_axis: "Time (seconds)",
+      y_axis: "Spectral Rolloff",
+      title: "Spectral Rolloff over time"
+  %>
+</div>
+

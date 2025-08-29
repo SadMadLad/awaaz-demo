@@ -1,0 +1,17 @@
+<div>
+  <h1 class="font-black text-4xl mb-4">Root Mean Square (RMS) of <%= @title %></h1>
+
+  <p class="mb-3">Audio files present under <code>app/assets/</code></p>
+
+  <%= render "shared/analysis_links", title: "RMS", root_link: :rms %>
+
+  <%=
+    render "shared/scatter_plot",
+      x: @timeframe,
+      y: @rms[0, true],
+      name: "RMS",
+      x_axis: "Time (seconds)",
+      y_axis: "RMS",
+      title: "RMS over time"
+  %>
+</div>

@@ -1,0 +1,19 @@
+<div>
+  <h1 class="font-black text-4xl mb-4">Spectral Rolloff of <%= @title %></h1>
+
+  <p class="mb-3">Audio files present under <code>app/assets/</code></p>
+
+  <%= render "shared/analysis_links", title: "Spectral Rolloff", root_link: :spectral_rolloff %>
+
+  <%=
+    render "shared/scatter_plot",
+      x: @timeframe,
+      y: @spectral_rolloffs[0, true],
+      name: "Spectral Rolloff (Hz)",
+      x_axis: "Time (seconds)",
+      y_axis: "Spectral Rolloff (Hz)",
+      title: "Spectral Rolloff over time"
+  %>
+</div>
+
+

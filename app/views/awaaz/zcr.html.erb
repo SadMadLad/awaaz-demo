@@ -1,0 +1,18 @@
+<div>
+  <h1 class="font-black text-4xl mb-4">Zero Crossing Rate (ZCR) of <%= @title %></h1>
+
+  <p class="mb-3">Audio files present under <code>app/assets/</code></p>
+
+  <%= render "shared/analysis_links", title: "Zero Crossing Rate", root_link: :zcr %>
+
+  <%=
+    render "shared/scatter_plot",
+      x: @timeframe,
+      y: @zcr[0, true],
+      name: "ZCR",
+      x_axis: "Time (seconds)",
+      y_axis: "ZCR",
+      title: "ZCR over time"
+  %>
+</div>
+
